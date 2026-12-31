@@ -1,0 +1,514 @@
+# ROCKET SIMULATOR DEVELOPMENT LOG
+
+**Project Start:** 2026 September 6 8:21 AM 
+**Latest Update:** Currently developing
+**Project Type:** Educational physics, geometry and simulation project
+
+---
+
+## 1. Project Beginning – 2026 September 6 8:21 AM 
+
+The project began in 2026 September 6 8:21 AM as an attempt to create a basic rocket simulator using Python.
+
+The original idea was to understand how a rocket's motion could be represented mathematically and simulated through numerical calculations.
+
+The initial focus was on:
+- Understanding basic physics equations.
+- Representing vertical motion through numerical integration.
+- Tracking velocity, acceleration and position over time.
+- Learning how Python could be used to model physical systems.
+
+What began as a relatively simple simulation gradually developed into a much larger physics and geometry project.
+
+## 2. Initial One-Dimensional Motion Simulation
+
+The first major development was a one-dimensional vertical motion simulator.
+
+The program used numerical integration to calculate the object's changing position and velocity over small time intervals.
+
+The simulation followed the basic relationship between acceleration, velocity and position:
+
+- Position changes according to velocity.
+- Velocity changes according to acceleration.
+- Acceleration is recalculated as the simulation progresses.
+
+A small time step was used to improve the numerical approximation.
+
+This established the foundation for the later physics calculations.
+
+## 3. Time-Step and Simulation Timing
+
+The simulator was developed to operate using a fixed time step.
+
+A time step of 0.001 seconds was used in the numerical simulation.
+
+The program was also expanded to keep track of elapsed simulation time and produce output at meaningful intervals.
+
+This helped separate the internal calculation frequency from the frequency at which information was displayed.
+
+## 3A. Extended Vertical Simulation and Output Scheduling
+
+The one-dimensional motion simulator was also used for an extended vertical-motion demonstration involving a cylinder.
+
+The scenario used an extremely large vertical displacement, potentially inspired by the distance between Earth and Mars. However, the simulation deliberately simplified the object and its motion rather than attempting to model an actual spacecraft or planetary mission.
+
+The cylinder's vertical motion was simulated over a long duration using a relatively fine internal time increment. Approximately 100 timestamped outputs were distributed across the overall simulation.
+
+The demonstration excluded complex vehicle systems, fuel consumption and aerodynamic effects. Its primary purpose was to demonstrate the numerical time progression and output timestamp system over an unusually large simulation duration.
+
+This implementation used calculated simulation time rather than the separate wall-clock-based real-time variant.
+
+## 4. Launch-Angle Geometry
+
+The next development involved introducing launch-angle geometry.
+
+This required understanding the relationship between angles, horizontal displacement and vertical displacement.
+
+The project also introduced the distinction between degrees and radians.
+
+Radians were used where required by Python's mathematical functions.
+
+This was an important step towards eventually representing motion in more than one dimension.
+
+## 5. Development of a Two-Dimensional Model
+
+The project began moving beyond purely vertical motion.
+
+The intention was to represent motion through independent horizontal and vertical components.
+
+This introduced the mathematical idea of resolving quantities into components using trigonometry.
+
+A more complete two-dimensional simulation, including independently calculated forces and motion in both directions, remained a future development goal.
+
+## 6. Centre of Mass and Centre of Pressure Research
+
+The project expanded into researching the concepts of centre of mass and centre of pressure.
+
+These concepts introduced a new level of complexity because they involve the distribution of mass and the effects of forces across an object.
+
+The project began exploring:
+- How mass is distributed throughout different components.
+- How individual component positions contribute to an overall centre of mass.
+- The difference between centre of mass and centre of pressure.
+- The theoretical relationship between geometry and physical properties.
+
+These topics became part of the project's broader educational direction.
+
+## 7. Parametric Component Geometry
+
+The project gradually developed into a parametric geometry calculator.
+
+Instead of treating the object as a single solid shape, it was divided into individual components.
+
+Each component could have its own dimensions, mass and position.
+
+This made it possible to calculate properties for separate geometric sections before combining their results.
+
+The component-based approach also made the program easier to expand.
+
+## 8. Initial Centre-of-Mass Calculations
+
+The next major development was calculating the combined centre of mass from individual components.
+
+The program used each component's mass and position to calculate its contribution to the overall mass distribution.
+
+For a collection of components, the general relationship is:
+
+**Combined centre of mass = total mass moment divided by total mass.**
+
+The mass moment of an individual component is calculated using its mass multiplied by its position.
+
+For uniform components, the midpoint can be used as the component's centre of mass.
+
+This allowed the program to account for multiple components rather than assuming that the entire object had a uniform mass distribution.
+
+## 9. Dimensional Analysis and Density
+
+The project introduced dimensional analysis and the relationship between mass, volume and density.
+
+Density describes how much mass is contained within a given volume.
+
+The mathematical relationship is:
+
+**ρ = m / V**
+
+Where:
+- ρ represents density.
+- m represents mass.
+- V represents volume.
+
+This relationship became important when connecting the geometric properties of individual components to their physical mass.
+
+The project also explored the distinction between volume density and surface density.
+
+## 10. Component Mass and Mass-Moment Calculator
+
+The program was expanded to accept individual component dimensions and masses.
+
+The component calculations included:
+- Engines.
+- Lower tank.
+- Upper tank.
+- Avionics.
+- Payload.
+- Nose section.
+
+The program calculated component positions and midpoints, then used their mass contributions to determine the combined mass distribution.
+
+This was a significant development because the project was no longer limited to calculating motion. It was also analysing the geometric and mass properties of a multi-component model.
+
+## 11. Initial Stability Classification Research
+
+The project began exploring theoretical stability classifications.
+
+This included researching how different physical properties and aerodynamic concepts relate to stability.
+
+A four-category classification concept was considered as a way of organising the theoretical results.
+
+This remained a developing research area rather than a completed aerodynamic model.
+
+## 12. Dynamic Stability Theory
+
+The project identified dynamic stability as another area for future study.
+
+Static and dynamic stability are different concepts.
+
+Static stability concerns the initial tendency of a system to respond to a disturbance.
+
+Dynamic stability concerns how its motion develops over time after that disturbance.
+
+Understanding this distinction became part of the planned theoretical development.
+
+## 13. Development of the Nose Geometry Calculator
+
+The project expanded to include several different nose profiles.
+
+The objective was to calculate their geometric surface areas using mathematical expressions appropriate to each shape.
+
+The six profiles implemented were:
+
+1. Conical.
+2. Hemispherical.
+3. Long elliptical.
+4. Parabolic.
+5. Tangent ogive.
+6. Haack series, with C = 0 (von Kármán profile).
+
+The calculations were designed to determine the curved surface area while excluding the hidden circular base.
+
+The conical and hemispherical calculations were developed independently, while AI assistance was used to help work through some of the more complicated mathematical expressions.
+
+## 14. Numerical Integration for the Haack Profile
+
+The Haack profile required a more complicated mathematical approach than the other nose shapes.
+
+Instead of relying on a simple geometric surface-area expression, the program used numerical integration.
+
+The SciPy integration function `quad()` was used to evaluate the required integral.
+
+The implementation used the C = 0 version of the Haack series, corresponding to the von Kármán profile.
+
+The resulting calculation represented the curved surface area and excluded the base.
+
+This was one of the more mathematically demanding parts of the geometry calculator.
+
+## 15. Exposed Surface-Area Calculations
+
+The program was expanded to calculate the total exposed surface area of the model.
+
+The calculation included the exposed surfaces of the main cylindrical section, nose section and fins.
+
+The cylinder calculation included:
+- The curved outer surface.
+- The exposed bottom circular surface.
+
+The covered upper circular surface was excluded.
+
+The nose calculations excluded their hidden circular bases.
+
+The fin calculations excluded surfaces and edges attached to the main body.
+
+The overall calculation was therefore based on exposed surfaces rather than simply adding every possible surface of every component.
+
+## 16. Rectangular Fin Geometry
+
+The fin geometry calculator was developed further with rectangular fins.
+
+The program calculated the exposed surface area by considering:
+- Both broad faces.
+- The exposed outer edges.
+- The outer tip edge.
+- The fin thickness.
+
+The attached root face and root edge were deliberately excluded.
+
+The calculation was developed around the actual exposed geometry rather than treating the fin as an isolated rectangular solid.
+
+This was an important step in making the total surface-area calculation more accurate.
+
+## 17. Swept Fin Geometry
+
+The swept-fin calculation was implemented after the rectangular-fin calculation.
+
+The geometry accounted for:
+- The root chord.
+- The tip chord.
+- The semi-span.
+- The fin height.
+- The sloping exposed edges.
+- The fin thickness.
+
+The sloping edge lengths were calculated using the Pythagorean theorem.
+
+The broad faces were calculated using the trapezoidal-area relationship.
+
+The attached root surface was excluded deliberately, consistent with the rectangular-fin calculation.
+
+The implementation also accounted for the user's chosen geometry where the tip chord could equal the root chord.
+
+## 18. Fin Position and Coordinate Adjustments
+
+The fin calculations were expanded to account for the fin's vertical position relative to the main body.
+
+The program used the fin's position to determine whether part of its geometry extended beyond the original reference position.
+
+A dynamic coordinate adjustment was implemented to account for this extension.
+
+This allowed the component positions and midpoints to be adjusted consistently when the fin geometry required it.
+
+The purpose was to maintain consistency between the geometric calculations and the component-position calculations.
+
+## 19. AI-Assisted Development and Mathematical Understanding
+
+As the project became more complicated, AI assistance was used to help investigate and verify certain mathematical expressions.
+
+The project was not developed entirely through generated code.
+
+The user independently developed significant portions of the program, including:
+- The original vertical-motion simulation.
+- The conical and hemispherical nose calculations.
+- Much of the rectangular-fin geometry.
+- Much of the swept-fin geometry.
+- The exposed-surface approach.
+- Several component-position and mass calculations.
+
+AI assistance was particularly useful for investigating some of the more complicated nose-profile equations and checking mathematical reasoning.
+
+An important ongoing objective is to understand the derivations and assumptions behind the equations rather than relying permanently on formulas without understanding them.
+
+## 20. Development State – November 28, 2026
+
+The project has developed considerably since its original beginning around December 2025.
+
+It has grown from a basic one-dimensional numerical simulation into a larger educational framework combining physics, mathematics, geometry and Python programming.
+
+**Completed or implemented areas:**
+- One-dimensional numerical motion simulation.
+- Time-step calculations and simulation timing.
+- Launch-angle geometry.
+- Initial two-dimensional motion concepts.
+- Component-based geometry.
+- Component mass and mass-moment calculations.
+- Initial centre-of-mass calculations.
+- Density and dimensional-analysis concepts.
+- Six nose-profile surface-area calculations.
+- Numerical integration for the Haack C = 0 profile.
+- Exposed cylindrical and nose surface-area calculations.
+- Rectangular-fin geometry.
+- Swept-fin geometry.
+- Dynamic fin-position coordinate adjustments.
+
+**Areas still being developed:**
+- Remaining fin geometry types.
+- Further verification of the mathematical foundations.
+- A more complete two-dimensional simulation.
+- Theoretical aerodynamic force calculations.
+- Further research into centre-of-pressure concepts.
+- Static and dynamic stability theory.
+
+---
+
+# NEW DEVELOPMENT UPDATES
+
+## November 2026 – Expanded Fin Geometry
+
+Two fin types have now been implemented in the geometry calculator:
+
+1. Rectangular fins.
+2. Swept fins.
+
+The exposed surface-area calculations were developed to account for the actual exposed geometry, deliberately excluding attached surfaces.
+
+The swept-fin implementation also introduced additional geometric calculations for the sloping edges and fin positioning.
+
+Four additional fin types remain planned:
+- Tapered swept.
+- Delta.
+- Clipped delta.
+- Trapezoidal.
+
+## November 2026 – Improved Surface-Area Methodology
+
+The surface-area calculator now uses a consistent approach across the different components.
+
+Instead of adding every face of each geometric solid, it considers which surfaces are exposed and which are covered by connections to other components.
+
+This is particularly important for the fins, where the root surface is attached to the main body.
+
+The same general principle is applied to the nose and cylindrical sections.
+
+## November 2026 – Further Mathematical Development
+
+The project has increasingly involved mathematical methods beyond basic algebra and trigonometry.
+
+These include:
+- Numerical integration.
+- Parametric geometry.
+- Surface-area calculations.
+- Mass moments.
+- Coordinate transformations.
+- Density and volume relationships.
+- Geometric modelling.
+
+The more complicated calculations have also highlighted areas where further mathematical study is needed.
+
+## NEXT DEVELOPMENT GOALS
+
+### 1. Complete the Remaining Fin Geometry
+
+Implement the remaining four fin types and calculate their exposed surface areas using the same component-based approach.
+
+### 2. Verify and Understand Existing Equations
+
+Revisit the more complicated nose-profile equations, particularly those involving numerical integration.
+
+The objective is to understand where the equations originate and why they work.
+
+### 3. Develop the Two-Dimensional Simulation
+
+Expand the original vertical-motion simulation into a more complete two-dimensional mathematical model.
+
+### 4. Study Aerodynamic Theory
+
+Investigate aerodynamic force concepts and the theoretical foundations of the Barrowman equations.
+
+The focus will be on understanding the underlying mathematics and concepts, rather than designing or optimising a real flight vehicle.
+
+### 5. Study Centre-of-Pressure Theory
+
+Develop a stronger theoretical understanding of centre of pressure and how it differs from centre of mass.
+
+### 6. Expand Dynamic Stability Research
+
+Continue studying the difference between static and dynamic stability and how these concepts are represented mathematically.
+
+---
+
+# FINAL DEVELOPMENT UPDATE – DECEMBER 30, 2026
+
+## 21. Final Geometry, Mass Properties and Integration
+
+The remaining four fin configurations were successfully implemented, completing the planned set of six fin geometries:
+
+1. Rectangular.
+2. Swept.
+3. Tapered swept.
+4. Delta.
+5. Clipped delta.
+6. Trapezoidal.
+
+The geometry calculator now incorporates all six planned nose profiles and all six planned fin configurations.
+
+The component-based mass calculations were also consolidated, allowing the program to calculate the combined centre of mass from the individual component contributions.
+
+The theoretical centre-of-pressure calculation and static-margin estimation were incorporated into the final integrated program.
+
+This brought together several of the project's main mathematical objectives: geometry, mass distribution and theoretical aerodynamic concepts.
+
+## 22. Final Integrated Testing
+
+The completed program underwent a final integrated test using V-2 reference-inspired input values.
+
+The purpose was to examine the program as a complete system rather than testing each individual calculation in isolation.
+
+The final test brought together the geometric, mass-property and theoretical stability sections.
+
+This marked the conclusion of the main development and integration phase.
+
+## 23. Original Ambitions and Project Scope
+
+The original direction of the project included the possibility of developing a more complete motion simulator, potentially expanding into two-dimensional motion and additional flight-mechanics concepts.
+
+As the project developed, its scope expanded considerably beyond the original motion simulation.
+
+By the final development stage, the program had become a substantial educational framework for exploring geometry, mass distribution, numerical methods and theoretical aerospace concepts.
+
+The decision was made to conclude the project at this established scope rather than continually expanding it into increasingly complex real-world flight modelling.
+
+Further subjects, including more advanced motion theory and dynamic stability, remain possible areas of independent academic study.
+
+## 24. Final Project Sign-Off – December 30, 2026
+
+After approximately three months of development, the Rocket Simulator reached its intended final milestone.
+
+The project progressed from an initial Python motion simulation into an integrated program incorporating:
+
+- Six nose geometries.
+- Six fin geometries.
+- Exposed surface-area calculations.
+- Numerical integration.
+- Component-based mass calculations.
+- Mass moments and centre of mass.
+- Theoretical centre of pressure.
+- Static-margin estimation.
+- Integrated software testing.
+
+The project provided an opportunity to independently investigate mathematical concepts, develop programming skills, work through complicated geometric relationships and understand how different physical quantities can be represented computationally.
+
+AI assistance was used as a supplementary resource during parts of the development, particularly when investigating more complicated mathematical expressions. The project also involved substantial independent implementation, debugging and mathematical reasoning.
+
+The final version is archived as **Rocket Simulator V1.0**.
+
+The possibility of future projects remains open, but the original development cycle is considered finished.
+
+**The objective was to learn by building something increasingly complex. That objective has been achieved.**
+
+---
+
+# FINAL SIGN-OFF
+
+**Project:** Rocket Simulator  
+**Version:** 1.0  
+**Development period:** Approximately September–December 2026  
+**Completion date:** December 30, 2026  
+**Status:** COMPLETED AND ARCHIVED
+
+**End of development log.**
+
+
+
+
+
+# OVERALL PROJECT SUMMARY
+
+The project began around **September 2026** as a basic Python-based vertical-motion simulator.
+
+Over approximately three months, it expanded into a substantially broader educational programming project involving numerical simulation, geometry, mathematical integration, mass distribution and theoretical aerospace concepts.
+
+One of the most significant developments was the transition from treating the model as a single object to representing it as a collection of individual geometric components, each with its own dimensions, mass and position.
+
+The completed program incorporates six nose profiles and six fin configurations, exposed surface-area calculations, numerical integration, component mass and mass-moment calculations, centre-of-mass calculations, theoretical centre-of-pressure calculations and static-margin estimation.
+
+The original motion-simulation concept also introduced the foundations of numerical modelling, time-step calculations and trigonometric relationships.
+
+The final integrated version was tested using V-2 reference-inspired input values, bringing the different calculation sections together into one program.
+
+Although more advanced subjects such as complete two-dimensional motion modelling, dynamic stability and further aerodynamic theory remain possible areas of future academic study, they were not required for the completion of this version.
+
+The project was formally concluded and archived as **Version 1.0 on December 30, 2026**.
+
+Throughout its development, the project involved independent programming, mathematical investigation, debugging and the application of computational methods, with AI assistance used as a supplementary resource for selected mathematical problems.
+
+**The overall objective was to develop a deeper understanding of mathematics, physics and computational modelling through the gradual construction of an increasingly complex simulation project. With the completion of Version 1.0, that objective has been achieved.**
+
+**PROJECT STATUS: COMPLETED AND ARCHIVED.**
