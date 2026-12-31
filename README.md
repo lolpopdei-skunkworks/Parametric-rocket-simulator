@@ -15,7 +15,6 @@ Redistributions must retain the original copyright notice and MIT License terms.
 
 
 
-    ## Project Description: ##
 
 ROCKET SIMULATOR & PARAMETRIC GEOMETRY PROJECT
 ==================================================
@@ -176,6 +175,7 @@ The overall objective was to develop a deeper understanding of mathematics, phys
 
 That objective has been achieved through the completion of Version 1.0.
 
+
+**PROJECT STATUS : COMPLETED AND ARCHIVED**
 ==================================================
-PROJECT STATUS: COMPLETED AND ARCHIVED
-==================================================i
+
